@@ -6,10 +6,6 @@ import type {ValidationRuleInterface} from "@/types";
 
 // Define props
 const props = defineProps({
-	modelValue: {
-		type: String,
-		required: true,
-	},
 	modules: {
 		type: Object,
 		default: () => ({}),
@@ -60,6 +56,12 @@ const emit = defineEmits<{
 const rootRef = ref<HTMLElement | null>(null)
 const editorRef = ref<HTMLElement | null>(null)
 const quill = shallowRef<Quill | null>(null) // shallowRef: don't make Quill instance reactive
+
+// Define model
+const model = defineModel({
+	type: String,
+	required: true,
+});
 
 // Define data
 // Quill renders its dropdown toolbar buttons without an accessible name
@@ -128,7 +130,7 @@ onMounted(() => {
 })
 
 // Sync external changes into Quill (e.g. programmatic reset)
-watch(() => props.modelValue, (newVal) => {
+watch(() => model.value, (newVal) => {
 	if (quill.value && newVal !== quill.value.root.innerHTML) {
 		quill.value.clipboard.dangerouslyPasteHTML(newVal || '')
 	}
