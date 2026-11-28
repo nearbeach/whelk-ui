@@ -7,6 +7,7 @@ export const MAXIMUM_DATE = Symbol('maximum_date');
 export const MAXIMUM_VALUE = Symbol('maximum_value');
 export const PATTERN = Symbol('pattern');
 export const EMAIL = Symbol('email');
+export const URL = Symbol('url');
 
 export type ValidationRuleInterface = {
 	(value: unknown): true | string;

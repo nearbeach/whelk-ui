@@ -16,5 +16,6 @@ export {
     MAXIMUM_VALUE,
     PATTERN,
     EMAIL,
+    URL,
 } from './ValidationRuleInterface'
 export type { ValidationRuleInterface } from './ValidationRuleInterface'
