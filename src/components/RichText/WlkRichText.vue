@@ -4,21 +4,51 @@ import Quill, {type Range} from 'quill'
 import 'quill/dist/quill.snow.css'
 import type {ValidationRuleInterface} from "@/types";
 
+// Define props
 const props = defineProps({
-	modelValue: {type: String, default: ''},
-	placeholder: {type: String, default: ''},
-	readOnly: {type: Boolean, default: false},
-	status: {type: String, required: false, default: ''},
-	statusClass: {type: String, required: false, default: ''},
-	toolbar: {type: [Array, Boolean, Object], default: true},
-	theme: {type: String, default: 'snow'},
-	modules: {type: Object, default: () => ({})},
+	modelValue: {
+		type: String,
+		required: true,
+	},
+	modules: {
+		type: Object,
+		default: () => ({}),
+	},
+	placeholder: {
+		type: String,
+		default: '',
+		required: false,
+	},
+	readOnly: {
+		type: Boolean,
+		default: false,
+		required: false,
+	},
+	status: {
+		type: String,
+		required: false,
+		default: ''
+	},
+	statusClass: {
+		type: String,
+		required: false,
+		default: ''
+	},
+	theme: {
+		type: String,
+		default: 'snow',
+	},
+	toolbar: {
+		type: [Array, Boolean, Object],
+		default: true
+	},
 	validationRules: {
 		type: Array as PropType<ValidationRuleInterface[]>,
 		required: false,
 	},
 })
 
+// Define emits
 const emit = defineEmits<{
 	'update:modelValue': [html: string]
 	'ready': [quill: Quill]
@@ -26,10 +56,12 @@ const emit = defineEmits<{
 	'selection-change': [range: Range | null]
 }>()
 
+// Define refs
 const rootRef = ref<HTMLElement | null>(null)
 const editorRef = ref<HTMLElement | null>(null)
 const quill = shallowRef<Quill | null>(null) // shallowRef: don't make Quill instance reactive
 
+// Define data
 // Quill renders its dropdown toolbar buttons without an accessible name
 const pickerNames: Record<string, string> = {
 	'ql-header': 'Text style',
@@ -40,6 +72,18 @@ const pickerNames: Record<string, string> = {
 	'ql-background': 'Background colour',
 }
 
+// Define computed
+const statusMessageClass = computed(() => {
+	// Look at status types
+	if (props.statusClass !== null && props.statusClass.length > 0) {
+		return `status-message ${props.statusClass}`;
+	}
+
+	// Default
+	return "status-message";
+});
+
+// Define functions
 function nameToolbarPickers() {
 	for (const picker of rootRef.value?.querySelectorAll('.ql-picker') ?? []) {
 		const name = Object.entries(pickerNames).find(([cls]) => picker.classList.contains(cls))?.[1]
@@ -50,6 +94,7 @@ function nameToolbarPickers() {
 	}
 }
 
+// onMounted
 onMounted(() => {
 	if (!editorRef.value) return
 
@@ -95,17 +140,6 @@ watch(() => props.readOnly, (val) => {
 
 onBeforeUnmount(() => {
 	quill.value = null
-});
-
-// Define computed
-const statusMessageClass = computed(() => {
-	// Look at status types
-	if (props.statusClass !== null && props.statusClass.length > 0) {
-		return `status-message ${props.statusClass}`;
-	}
-
-	// Default
-	return "status-message";
 });
 
 defineExpose({quill});
