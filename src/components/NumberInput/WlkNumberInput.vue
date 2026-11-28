@@ -184,12 +184,21 @@ function applyIncrement() {
 
 function checkValidation() {
 	validate();
+
+	if (!model.value) {
+		errorMessage.value = "NaN - Not a Number";
+	}
+
 	emit('change', {isValid: errorMessage.value === ""});
 }
 
 
 function onKeyup(event: KeyboardEvent) {
 	if (isNavigationKey(event)) return;
+	checkValidation();
+}
+
+function onPaste() {
 	checkValidation();
 }
 </script>
@@ -220,12 +229,13 @@ function onKeyup(event: KeyboardEvent) {
 				:aria-invalid="errorMessage !== '' ? 'true' : undefined"
 				:aria-describedby="errorMessage !== '' ? errorId : undefined"
 				:aria-labelledby="props.tooltipMessage !== '' ? labelId : undefined"
-				type="text"
+				type="number"
 				inputmode="numeric"
 				pattern="[0-9]*"
 				:aria-label="ariaLabel || undefined"
 				v-model="model"
 				v-on:keyup="onKeyup"
+				v-on:paste="onPaste"
 			/>
 			<button
 				type="button"
